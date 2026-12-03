@@ -112,7 +112,7 @@ export default defineNuxtConfig({
   },
 
   htmlValidator: {
-    usePrettier: true,
+    usePrettier: false,
   },
 
   icon: {
