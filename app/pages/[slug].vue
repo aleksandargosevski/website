@@ -19,6 +19,17 @@ const tone = computed(() => tagTone(post.value.tags[0]))
 const toc = computed(() => post.value.body?.toc?.links ?? [])
 const article = computed(() => ({ toc: toc.value, tags: post.value.tags }))
 
+const isStyleNode = node => Array.isArray(node) && node[0] === 'style'
+const contentWithoutStyles = computed(() => ({
+  ...post.value,
+  body: { ...post.value.body, value: post.value.body.value.filter(node => !isStyleNode(node)) },
+}))
+const highlightStyles = computed(() => post.value.body.value
+  .filter(isStyleNode)
+  .map(([, , css], index) => ({ key: `code-highlight-${index}`, textContent: css })))
+
+useHead({ style: highlightStyles })
+
 const pager = computed(() => [
   neighbours.value.previous && { ...neighbours.value.previous, label: 'Older article', icon: 'lucide:arrow-left' },
   neighbours.value.next && { ...neighbours.value.next, label: 'Newer article', icon: 'lucide:arrow-right' },
@@ -137,7 +148,7 @@ useSchemaOrg({
       </details>
 
       <ContentRenderer
-        :value="post"
+        :value="contentWithoutStyles"
         class="g-content body"
       />
 
