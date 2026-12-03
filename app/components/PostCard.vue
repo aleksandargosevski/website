@@ -17,7 +17,7 @@ const transitionKey = computed(() => slugify(props.post.title))
 
 <template>
   <article
-    class="card"
+    class="card g-bracket"
     :class="`tone-${tone}`"
   >
     <span
@@ -66,15 +66,14 @@ const transitionKey = computed(() => slugify(props.post.title))
 .card {
   --edge: var(--tone);
 
-  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 14px;
-  padding: 20px 18px 20px 22px;
+  padding: 20px 18px;
   background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: var(--radius-l);
-  box-shadow: inset 0.375rem 0 0 var(--edge), var(--shadow-s);
+  box-shadow: var(--shadow-s);
   transition:
     translate var(--duration) var(--ease-out),
     box-shadow var(--duration) var(--ease-out),
@@ -82,12 +81,12 @@ const transitionKey = computed(() => slugify(props.post.title))
 
   @media (width >= 768px) {
     gap: 20px;
-    padding: 24px 28px 24px 30px;
+    padding: 24px 28px;
   }
 
   &:hover {
     border-color: var(--c-line-strong);
-    box-shadow: inset 0.375rem 0 0 var(--edge), var(--shadow-m);
+    box-shadow: var(--shadow-m);
     translate: 0 -2px;
   }
 

@@ -159,8 +159,8 @@ useSchemaOrg({
         :key="item.path"
         :to="item.path"
         :data-shortcut="item.label === 'Newer article' ? 'newer' : 'older'"
-        class="pager-card"
-        :class="[`tone-${tagTone(item.tags[0])}`, { 'pager-card--next': item.label === 'Newer article' }]"
+        class="pager-card g-bracket"
+        :class="[`tone-${tagTone(item.tags[0])}`, { 'pager-card--next g-bracket--next': item.label === 'Newer article' }]"
       >
         <span class="pager-label">
           <Icon
@@ -321,18 +321,18 @@ html.dark .kicker-badge {
   display: grid;
   gap: 6px;
   align-content: start;
-  padding: 18px 20px 20px 24px;
+  padding: 18px 20px 20px;
   text-decoration: none;
   background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: var(--radius-l);
-  box-shadow: inset 0.375rem 0 0 var(--edge), var(--shadow-s);
+  box-shadow: var(--shadow-s);
   transition:
     translate var(--duration) var(--ease-out),
     box-shadow var(--duration) var(--ease-out);
 
   &:hover {
-    box-shadow: inset 0.375rem 0 0 var(--edge), var(--shadow-m);
+    box-shadow: var(--shadow-m);
     translate: 0 -2px;
   }
 
@@ -345,6 +345,11 @@ html.dark .kicker-badge {
   @media (width >= 768px) {
     grid-column: 2;
     text-align: right;
+
+    &::before {
+      right: auto;
+      left: 0;
+    }
 
     .pager-label {
       flex-direction: row-reverse;

@@ -1,0 +1,38 @@
+.g-bracket {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::before {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: -1;
+    height: 130%;
+    max-height: 18rem;
+    aspect-ratio: 1 / 2;
+    pointer-events: none;
+    content: "";
+    background: var(--edge);
+    opacity: 0.2;
+    mask: url("~/assets/images/code-bracket.svg") center / contain no-repeat;
+    translate: 0 -50%;
+    transition: translate 0.4s var(--ease-out);
+
+    @media (width >= 768px) {
+      opacity: 0.3;
+    }
+  }
+
+  &:hover::before {
+    translate: -12px -50%;
+  }
+}
+
+.g-bracket--next::before {
+  scale: -1 1;
+}
+
+.g-bracket--next:hover::before {
+  translate: 12px -50%;
+}

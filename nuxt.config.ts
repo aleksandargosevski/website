@@ -39,6 +39,7 @@ export default defineNuxtConfig({
     '~/assets/css/utilities.css',
     '~/assets/css/global-classes/g-heading.css',
     '~/assets/css/global-classes/g-content.css',
+    '~/assets/css/global-classes/g-bracket.css',
   ],
 
   site: {

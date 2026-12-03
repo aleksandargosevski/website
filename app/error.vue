@@ -27,7 +27,7 @@ useSeoMeta({
   <BaseSkipToContent />
   <PageShell>
     <div class="error">
-      <div class="card">
+      <div class="card g-bracket">
         <p class="code">
           <span class="u-sr">Error </span>{{ error.statusCode || 500 }}
         </p>
@@ -69,6 +69,8 @@ useSeoMeta({
 }
 
 .card {
+  --edge: var(--c-butter);
+
   display: grid;
   gap: 14px;
   justify-items: start;
@@ -76,11 +78,15 @@ useSeoMeta({
   background: var(--c-surface);
   border: 1px solid var(--c-line);
   border-radius: var(--radius-xl);
-  box-shadow: inset 0.375rem 0 0 var(--c-butter), var(--shadow-s);
+  box-shadow: var(--shadow-s);
 
   @media (width >= 768px) {
     padding: 40px 44px;
   }
+}
+
+html.dark .card {
+  --edge: var(--c-butter-deep);
 }
 
 .code {
